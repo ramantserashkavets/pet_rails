@@ -36,3 +36,4 @@ en:
     user_not_found: "User not found"
     invalid_token: "Invalid token"
     user_save_failed: "Failed to save user. Please try again."
+    logged_out: "Successfully logged out"

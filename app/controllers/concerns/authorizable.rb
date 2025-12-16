@@ -12,6 +12,7 @@ module Authorizable
   def authorize_request
     header = request.headers["Authorization"]
     token = header.split(" ").last if header
+    token ||= cookies.signed[:jwt]
 
     result = Domains::User::Authenticate.new.by_token(token)
 

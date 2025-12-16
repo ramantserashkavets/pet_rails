@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   post "auth/register", to: "authentication#register"
   post "auth/login", to: "authentication#login"
   post "auth/verify", to: "authentication#verify"
+  post "auth/logout", to: "authentication#logout"
 
   get "users/index", to: "users#index"
   resources :users, only: :show

@@ -9,6 +9,7 @@ class AuthenticationController < ApplicationController
 
     if result[:success]
       token = JsonWebToken.encode(user_id: result[:user].id)
+      cookies.signed[:jwt] = { value: token, httponly: true, expires: 24.hours.from_now }
       render json: {
         token: token,
         user: result[:user].as_json(only: [ :id, :name, :email, :age, :active ])
@@ -26,6 +27,7 @@ class AuthenticationController < ApplicationController
 
     if result[:success]
       token = JsonWebToken.encode(user_id: result[:user].id)
+      cookies.signed[:jwt] = { value: token, httponly: true, expires: 24.hours.from_now }
       render json: {
         token: token,
         user: result[:user].as_json(only: [ :id, :name, :email, :age, :active ])
@@ -48,6 +50,12 @@ class AuthenticationController < ApplicationController
     else
       render json: { valid: false, error: result[:error] }, status: :unauthorized
     end
+  end
+
+  # POST /auth/logout
+  def logout
+    cookies.delete(:jwt)
+    render json: { message: I18n.t("auth.logged_out") }, status: :ok
   end
 
   private
