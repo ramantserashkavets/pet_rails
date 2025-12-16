@@ -1,4 +1,9 @@
 Rails.application.routes.draw do
+  # Authentication routes
+  post "auth/register", to: "authentication#register"
+  post "auth/login", to: "authentication#login"
+  post "auth/verify", to: "authentication#verify"
+
   get "users/index", to: "users#index"
   resources :users, only: :show
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

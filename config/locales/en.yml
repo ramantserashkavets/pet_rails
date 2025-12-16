@@ -29,3 +29,9 @@
 
 en:
   hello: "Hello world"
+  auth:
+    registration_failed: "Registration failed. Please check your input."
+    invalid_credentials: "Invalid email or password"
+    no_token: "No token provided"
+    user_not_found: "User not found"
+    invalid_token: "Invalid token"

@@ -1,4 +1,6 @@
 class UsersController < ApplicationController
+  include Authorizable
+
   def index
     users = ::Domains::User.new.all
     render json: users

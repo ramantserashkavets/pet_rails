@@ -9,6 +9,10 @@ gem "sqlite3", "~> 1.6"
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
 gem "pg"
+# Use bcrypt for password hashing
+gem "bcrypt", "~> 3.1.7"
+# Use JWT for token generation
+gem "jwt"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ mswin mswin64 mingw x64_mingw jruby ]
@@ -23,8 +27,7 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 
-  gem 'rspec-rails'
-  gem 'pry'
-  gem 'pry-byebug'
+  gem "rspec-rails"
+  gem "pry"
+  gem "pry-byebug"
 end
-

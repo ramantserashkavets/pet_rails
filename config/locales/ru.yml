@@ -1,0 +1,8 @@
+ru:
+  hello: "Привет, мир"
+  auth:
+    registration_failed: "Регистрация не удалась. Проверьте введенные данные."
+    invalid_credentials: "Неверный email или пароль"
+    no_token: "Токен не предоставлен"
+    user_not_found: "Пользователь не найден"
+    invalid_token: "Недействительный токен"
