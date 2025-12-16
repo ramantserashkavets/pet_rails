@@ -9,7 +9,7 @@ Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
   # Set a secret_key_base for test environment
-  config.secret_key_base = ENV.fetch("SECRET_KEY_BASE", "test_secret_key_base_for_development_and_test_only_do_not_use_in_production")
+  config.secret_key_base = ENV["SECRET_KEY_BASE"] || "4bb529c2903380f173b1e5ba88d87c1ca245aca4448b5f634ceee644d248c6578c08f4eb0a1f9bf077fc7aa4cbdc5e97ff801e58a49c40af98c9a7936f30fdf5"
 
   # While tests run files are not watched, reloading is not necessary.
   config.enable_reloading = false
