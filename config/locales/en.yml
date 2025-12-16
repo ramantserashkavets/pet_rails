@@ -35,3 +35,4 @@ en:
     no_token: "No token provided"
     user_not_found: "User not found"
     invalid_token: "Invalid token"
+    user_save_failed: "Failed to save user. Please try again."

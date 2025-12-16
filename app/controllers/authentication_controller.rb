@@ -5,64 +5,54 @@ class AuthenticationController < ApplicationController
 
   # POST /auth/register
   def register
-    user = User.new(user_params)
+    result = Domains::User::Base.new.create(user_params)
 
-    if user.save
-      token = JsonWebToken.encode(user_id: user.id)
+    if result[:success]
+      token = JsonWebToken.encode(user_id: result[:user].id)
       render json: {
         token: token,
-        user: user.as_json(only: [ :id, :name, :email, :age, :active ])
+        user: result[:user].as_json(only: [ :id, :name, :email, :age, :active ])
       }, status: :created
+    elsif result[:error]
+      render json: { error: result[:error] }, status: :unprocessable_entity
     else
-      render json: { error: I18n.t("auth.registration_failed") }, status: :unprocessable_entity
+      render json: { error: I18n.t("auth.registration_failed"), errors: result[:errors] }, status: :unprocessable_entity
     end
   end
 
   # POST /auth/login
   def login
-    user = User.find_by(email: params[:email])
+    result = Domains::User::Authenticate.new.by_credentials(params[:email], params[:password])
 
-    if user&.authenticate(params[:password])
-      token = JsonWebToken.encode(user_id: user.id)
+    if result[:success]
+      token = JsonWebToken.encode(user_id: result[:user].id)
       render json: {
         token: token,
-        user: user.as_json(only: [ :id, :name, :email, :age, :active ])
+        user: result[:user].as_json(only: [ :id, :name, :email, :age, :active ])
       }, status: :ok
     else
-      render json: { error: I18n.t("auth.invalid_credentials") }, status: :unauthorized
+      render json: { error: result[:error] }, status: :unauthorized
     end
   end
 
   # POST /auth/verify
   def verify
     token = request.headers["Authorization"]&.split(" ")&.last
+    result = Domains::User::Authenticate.new.by_token(token)
 
-    if token.blank?
-      render json: { error: I18n.t("auth.no_token") }, status: :unauthorized
-      return
-    end
-
-    decoded_token = JsonWebToken.decode(token)
-
-    if decoded_token
-      user = User.find_by(id: decoded_token[:user_id])
-
-      if user
-        render json: {
-          valid: true,
-          user: user.as_json(only: [ :id, :name, :email, :age, :active ])
-        }, status: :ok
-      else
-        render json: { valid: false, error: I18n.t("auth.user_not_found") }, status: :not_found
-      end
+    if result[:success]
+      render json: {
+        valid: true,
+        user: result[:user].as_json(only: [ :id, :name, :email, :age, :active ])
+      }, status: :ok
     else
-      render json: { valid: false, error: I18n.t("auth.invalid_token") }, status: :unauthorized
+      render json: { valid: false, error: result[:error] }, status: :unauthorized
     end
   end
 
   private
 
   def user_params
-    params.permit(:name, :email, :password, :password_confirmation, :age, :active)
+    params.permit(:name, :email, :password, :password_confirmation, :age, :active).to_h.symbolize_keys
   end
 end

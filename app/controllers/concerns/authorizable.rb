@@ -13,23 +13,12 @@ module Authorizable
     header = request.headers["Authorization"]
     token = header.split(" ").last if header
 
-    unless token
-      render json: { errors: I18n.t("auth.no_token") }, status: :unauthorized
-      return
-    end
+    result = Domains::User::Authenticate.new.by_token(token)
 
-    begin
-      @decoded = JsonWebToken.decode(token)
-      unless @decoded
-        render json: { errors: I18n.t("auth.invalid_token") }, status: :unauthorized
-        return
-      end
-
-      @current_user = User.find(@decoded[:user_id])
-    rescue ActiveRecord::RecordNotFound => e
-      render json: { errors: I18n.t("auth.user_not_found") }, status: :unauthorized
-    rescue => e
-      render json: { errors: I18n.t("auth.invalid_token") }, status: :unauthorized
+    if result[:success]
+      @current_user = result[:user]
+    else
+      render json: { errors: result[:error] }, status: :unauthorized
     end
   end
 

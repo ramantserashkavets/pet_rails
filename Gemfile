@@ -13,6 +13,9 @@ gem "pg"
 gem "bcrypt", "~> 3.1.7"
 # Use JWT for token generation
 gem "jwt"
+# Use dry-validation for validation
+gem "dry-validation", "~> 1.10.0"
+gem "dry-schema", "~> 1.13.0"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ mswin mswin64 mingw x64_mingw jruby ]
