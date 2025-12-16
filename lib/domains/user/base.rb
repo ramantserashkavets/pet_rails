@@ -7,7 +7,7 @@ module Domains
       SANITIZED_FIELDS = [ :id, :name, :email, :age, :active, :password_digest ].freeze
 
       def find(id)
-        user = ::User.find_by(id)
+        user = ::User.find_by(id: id)
         return nil unless user
 
         user.slice(*SANITIZED_FIELDS)
