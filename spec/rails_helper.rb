@@ -2,6 +2,7 @@
 require 'spec_helper'
 
 ENV['RAILS_ENV'] ||= 'test'
+ENV['SECRET_KEY_BASE'] ||= '4bb529c2903380f173b1e5ba88d87c1ca245aca4448b5f634ceee644d248c6578c08f4eb0a1f9bf077fc7aa4cbdc5e97ff801e58a49c40af98c9a7936f30fdf5'
 require_relative '../config/environment'
 # Prevent database truncation if the environment is production
 abort("The Rails environment is running in production mode!") if Rails.env.production?
