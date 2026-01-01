@@ -12,7 +12,7 @@ gem "sqlite3", "~> 1.6"
 gem "puma", ">= 5.0"
 gem "pg"
 # Use bcrypt for password hashing
-gem "bcrypt", "~> 3.1.7"
+gem "bcrypt", "~> 3.1.21"
 # Use JWT for token generation
 gem "jwt"
 # Use dry-validation for validation
